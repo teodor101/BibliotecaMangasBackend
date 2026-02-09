@@ -3,7 +3,9 @@ const app = express();
 const PORT = 8080;
 import { dbConnection } from "./config/config.js"
 import mangasRouter from "./routes/mangas.js";
+import cors from "cors";
 
+app.use(cors());
 app.use(express.json())
 app.use("/mangas", mangasRouter);
 
